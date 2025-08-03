@@ -1,0 +1,126 @@
+@use '../abstracts' as *;
+
+#testimonials {
+  background-color: $black-stallion;
+}
+
+#testimonial-slider {
+  .card {
+    background-color: $sky-captain;
+    border-radius: 24px;
+    position: relative;
+    margin: 25px 0;
+    position: relative;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 32px;
+      background-repeat: no-repeat;
+      background-size: 100%;
+      z-index: 1;
+    }
+    &::before {
+      background-image: url('/dist/images/testimonial-card-top.png');
+      background-position: center top;
+      top: -1px;
+    }
+    &::after {
+      background-image: url('/dist/images/testimonial-card-btm.png');
+      background-position: center bottom;
+      bottom: -1px;
+    }
+    .testimonial__content-wrapper {
+      padding: 64px 40px
+    }
+  }
+  .author-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .author-name,
+  .testimonial-quote {
+    color: $white
+  }
+  p {
+    &.testimonial-quote {
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  .author-info {
+    margin-left: 16px;
+  }
+}
+
+//Star rating styles
+#full-stars-example {
+
+  /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
+  .rating-group {
+    display: inline-flex;
+  }
+  
+  /* make hover effect work properly in IE */
+  .rating__icon {
+    pointer-events: none;
+  }
+  
+  /* hide radio inputs */
+  .rating__input {
+   position: absolute !important;
+   left: -9999px !important;
+  }
+
+  /* set icon padding and size */
+  .rating__label {
+    cursor: pointer;
+    padding: 0 0.1em;
+    font-size: 1rem;
+  }
+  
+  /* set default star color */
+  .rating__icon--star {
+    color: $white;
+  }
+  
+  /* set color of none icon when unchecked */
+  .rating__icon--none {
+    color: $super-silver;
+  }
+
+  /* if none icon is checked, make it red */
+  .rating__input--none:checked + .rating__label .rating__icon--none {
+    color: red;
+  }
+
+  /* if any input is checked, make its following siblings grey */
+  .rating__input:checked ~ .rating__label .rating__icon--star {
+    color: $blue-anthracite;
+  }
+
+  /* make all stars orange on rating group hover */
+  .rating-group:hover .rating__label .rating__icon--star {
+    color: $white;
+  }
+
+  /* make hovered input's following siblings grey on hover */
+  .rating__input:hover ~ .rating__label .rating__icon--star {
+    color: $blue-anthracite;
+  }
+  
+  /* make none icon grey on rating group hover */
+  .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
+     color: $super-silver;
+  }
+
+  /* make none icon red on hover */
+  .rating__input--none:hover + .rating__label .rating__icon--none {
+    color: red;
+  }
+}
